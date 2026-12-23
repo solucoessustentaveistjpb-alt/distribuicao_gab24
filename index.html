@@ -2,7 +2,16 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dist. Gab 24">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
     <title>Painel de Distribuição - Gabinete 24</title>
     
     <!-- Tailwind CSS -->
@@ -42,9 +51,9 @@
         }
 
         /* Animated Toasts */
-        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
         .toast {
-            min-width: 280px; padding: 14px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; color: white;
+            min-width: 280px; padding: 14px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; color: white; pointer-events: none;
             box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 12px;
             animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
@@ -64,19 +73,134 @@
         /* Modal Animation */
         .modal-enter { opacity: 1 !important; }
         .modal-enter-content { transform: scale(1) !important; }
+
+        html, body { max-width: 100%; overflow-x: hidden; }
+        main { min-width: 0; }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+        }
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-width: 100%;
+        }
+        #mobile-topbar, #sidebar-backdrop { display: none; }
+        #app-sidebar { width: 340px; }
+
+        @media (max-width: 1023px) {
+            body { flex-direction: column; height: 100dvh; }
+            #mobile-topbar {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-height: 52px;
+                padding: 8px 12px;
+                background: #0f172a;
+                color: #fff;
+                flex-shrink: 0;
+                z-index: 30;
+            }
+            #sidebar-toggle, #sidebar-close {
+                min-width: 44px;
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                background: #1e293b;
+                color: #e2e8f0;
+            }
+            #app-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: min(340px, 88vw);
+                transform: translateX(-105%);
+                transition: transform 0.2s ease;
+                z-index: 50;
+                padding-top: env(safe-area-inset-top);
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+            #app-sidebar.is-open { transform: translateX(0); }
+            #sidebar-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.55);
+                z-index: 40;
+            }
+            #sidebar-backdrop.is-open { display: block; }
+            #sidebar-close { display: inline-flex; }
+            main { width: 100%; min-width: 0; flex: 1; }
+            header { padding: 16px !important; }
+            header .relative.w-\[220px\] { width: 100%; max-width: 280px; }
+            .header-actions { align-items: stretch !important; width: 100%; }
+            .header-actions > span { text-align: left; }
+            .header-actions .flex.flex-wrap { justify-content: flex-start !important; }
+            input, select, textarea { font-size: 16px !important; }
+            button, .hist-tab, a.pje-link, #sidebar-toggle, #sidebar-close {
+                min-height: 40px;
+            }
+            .touch-target { min-width: 40px; min-height: 40px; }
+            #toast-container { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+            .toast { min-width: 0; width: 100%; }
+            #assessor-modal-content { height: 92dvh; max-width: 100%; }
+            #assessor-details-modal .modal-metrics { grid-template-columns: 1fr; }
+            #assessor-details-modal .modal-filters { flex-wrap: wrap; }
+            .mode-tabs { flex-wrap: wrap; }
+            .mode-tabs button { flex: 1 1 160px; justify-content: center; }
+            .batch-toolbar { flex-wrap: wrap; gap: 8px; align-items: stretch; }
+        }
+
+        @media (max-width: 1024px) {
+            input, select, textarea { font-size: 16px !important; }
+            button, .hist-tab, a.pje-link { min-height: 40px; }
+            .touch-target { min-width: 40px; min-height: 40px; }
+        }
+
+        @media (max-width: 767px) {
+            .forecast-title { flex-wrap: wrap; }
+            .history-toolbar { width: 100%; }
+            .history-toolbar > div { min-width: 0 !important; width: 100%; }
+            .history-toolbar select, .history-toolbar button { min-height: 40px; }
+        }
+
+        @media (min-width: 1024px) {
+            #sidebar-close { display: none; }
+        }
     </style>
 </head>
 <body class="flex h-screen overflow-hidden text-slate-800 selection:bg-blue-200">
 
-    <aside class="w-[340px] bg-[#0f172a] text-slate-200 flex flex-col h-full flex-shrink-0 shadow-2xl z-20 border-r border-slate-800 overflow-hidden">
+    <div id="mobile-topbar">
+        <button type="button" id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Abrir menu de assessores">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="min-w-0">
+            <div class="font-bold text-sm leading-tight truncate">Painel de Distribuição</div>
+            <div class="text-[11px] text-slate-400 truncate">Gabinete 24 - TJ/PB</div>
+        </div>
+    </div>
+    <div id="sidebar-backdrop" onclick="closeSidebar()"></div>
+
+    <aside id="app-sidebar" class="w-[340px] bg-[#0f172a] text-slate-200 flex flex-col h-full flex-shrink-0 shadow-2xl z-20 border-r border-slate-800 overflow-hidden">
         
         <div class="p-6 border-b border-slate-800">
             <div class="flex items-center gap-3 mb-3 text-blue-400">
                 <i data-lucide="scale" class="w-9 h-9"></i>
-                <div>
+                <div class="min-w-0 flex-1">
                     <h1 class="font-bold text-[19px] leading-tight text-white tracking-tight">Painel de Distribuição</h1>
                     <h2 class="text-xs font-semibold text-slate-400">Gab.24-Desa. Túlia Neves - TJ/PB</h2>
                 </div>
+                <button type="button" id="sidebar-close" onclick="closeSidebar()" aria-label="Fechar menu">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
             <p class="text-[10px] text-slate-500 mb-4 leading-relaxed">Sistema automatizado com regras 3/4 e exclusões.</p>
             
@@ -117,13 +241,17 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col items-end gap-2">
+                <div class="header-actions flex flex-col items-end gap-2">
                     <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Ações de Dados e Sincronização:</span>
                     
                     <div class="flex flex-wrap items-center justify-end gap-2">
                         <!-- Backup Local -->
                         <button onclick="exportBackup()" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded shadow-sm transition-transform hover:-translate-y-0.5">
                             <i data-lucide="save" class="w-4 h-4"></i> Salvar Backup (.gab24)
+                        </button>
+
+                        <button onclick="shareBackup()" class="inline-flex items-center gap-2 px-3 py-2 bg-white hover:bg-slate-50 text-slate-600 border border-slate-300 text-xs font-bold rounded shadow-sm" title="Compartilhar backup">
+                            <i data-lucide="share-2" class="w-4 h-4"></i> Compartilhar backup
                         </button>
                         
                         <!-- Importar (Mesclar) -->
@@ -139,6 +267,7 @@
                             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Exportar Distribuídos por Data
                         </button>
                     </div>
+                    <p class="text-[10px] text-slate-400 text-right max-w-xl leading-relaxed">Os dados ficam salvos somente neste navegador. Use o backup para levar o histórico a outro aparelho.</p>
                 </div>
             </div>
         </header>
@@ -147,7 +276,7 @@
             <div class="max-w-7xl mx-auto space-y-8">
 
                 <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                    <div class="flex border-b border-slate-200">
+                    <div class="mode-tabs flex border-b border-slate-200">
                         <button onclick="switchTab('single')" id="tab-single" class="px-6 py-3.5 text-sm tab-active flex items-center gap-2 transition-colors">
                             <i data-lucide="file-text" class="w-4 h-4"></i> Processo Único
                         </button>
@@ -158,7 +287,7 @@
 
                     <div class="p-6 md:p-8">
                         <div id="mode-single" class="block">
-                            <form onsubmit="executeSingleDistribution(event)" class="flex flex-col md:flex-row gap-5 items-end">
+                            <form onsubmit="executeSingleDistribution(event)" class="flex flex-col xl:flex-row gap-5 items-end">
                                 <div class="flex-1 w-full">
                                     <label class="block text-xs font-semibold text-slate-500 mb-2">Número do Processo</label>
                                     <input type="text" id="single-process" placeholder="Ex: 0801234-56.2023.8.15.0000" class="w-full px-4 py-3 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none transition-all shadow-sm" required>
@@ -174,7 +303,7 @@
                         </div>
 
                         <div id="mode-batch" class="hidden space-y-4">
-                            <div class="flex justify-between items-end mb-1">
+                            <div class="batch-toolbar flex justify-between items-end mb-1">
                                 <label class="block text-xs font-semibold text-slate-500">Cole os Números (Um por linha)</label>
                                 <div class="relative">
                                     <input type="file" accept=".csv, .xlsx, .xls" onchange="handleImportCSV(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
@@ -184,12 +313,12 @@
                                 </div>
                             </div>
                             <textarea id="batch-processes" rows="4" placeholder="0801234-56.2023.8.15.0000&#10;0809876-54.2023.8.15.0000" class="w-full p-4 border border-slate-300 rounded-lg text-sm font-mono focus:ring-2 focus:ring-blue-500 outline-none shadow-sm"></textarea>
-                            <div class="flex flex-col md:flex-row gap-5 items-end">
+                            <div class="flex flex-col xl:flex-row gap-5 items-end">
                                 <div class="flex-1 w-full">
                                     <label class="block text-xs font-semibold text-slate-500 mb-2">Selecione a Fila / Competência para o Lote</label>
                                     <select id="batch-queue" class="w-full px-4 py-3 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none bg-white shadow-sm cursor-pointer"></select>
                                 </div>
-                                <button onclick="handleBatchDistribute()" class="w-full md:w-auto bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-10 rounded-lg shadow-md transition-colors">
+                                <button id="btn-batch-distribute" onclick="handleBatchDistribute()" class="w-full md:w-auto bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-10 rounded-lg shadow-md transition-colors">
                                     Distribuir Lote
                                 </button>
                             </div>
@@ -198,7 +327,7 @@
                 </section>
 
                 <section>
-                    <div class="flex items-center gap-3 mb-5">
+                    <div class="forecast-title flex items-center gap-3 mb-5">
                         <i data-lucide="clock" class="text-blue-600 w-6 h-6"></i>
                         <h2 class="text-xl font-bold text-slate-800">Painel de controle de Filas (Previsão)</h2>
                         <span id="neon-34-alert" class="neon-text items-center gap-1.5 text-sm hidden px-3 py-1 bg-green-900/10 rounded-full border border-green-500/30"></span>
@@ -228,7 +357,7 @@
                                 </div>
                             </div>
 
-                            <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-lg border border-slate-200 shadow-sm">
+                            <div class="history-toolbar flex flex-wrap items-center gap-2 bg-white p-2 rounded-lg border border-slate-200 shadow-sm">
                                 <div class="relative min-w-[200px] flex-1">
                                     <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-slate-400"></i>
                                     <input type="text" id="search-input" oninput="applyFilters()" placeholder="Buscar processo..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded text-sm outline-none focus:ring-1 focus:ring-blue-500">
@@ -247,8 +376,8 @@
                                 <!-- Renderizado via JS -->
                             </div>
                             
-                            <div class="overflow-x-auto max-h-[450px]">
-                                <table class="w-full text-left text-sm text-slate-600">
+                            <div class="table-scroll overflow-x-auto max-h-[450px]">
+                                <table class="w-full text-left text-sm text-slate-600 min-w-[640px]">
                                     <thead class="bg-white text-[11px] uppercase font-bold text-slate-400 sticky top-0 border-b border-slate-200 z-10 shadow-sm">
                                         <tr>
                                             <th class="px-5 py-4">Data / Hora</th>
@@ -290,7 +419,7 @@
             </div>
             
             <!-- Modal Metrics -->
-            <div class="px-6 py-4 grid grid-cols-3 gap-4 border-b border-slate-100 bg-white">
+            <div class="modal-metrics px-6 py-4 grid grid-cols-3 gap-4 border-b border-slate-100 bg-white">
                 <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 flex items-center justify-between">
                     <div>
                         <p class="text-[10px] uppercase font-bold text-slate-500">Total Geral</p>
@@ -315,7 +444,7 @@
             </div>
             
             <!-- Modal Filters -->
-            <div class="px-6 py-3 bg-slate-50 flex gap-3 items-center border-b border-slate-200">
+            <div class="modal-filters px-6 py-3 bg-slate-50 flex gap-3 items-center border-b border-slate-200">
                 <div class="relative flex-1 max-w-sm">
                     <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-slate-400"></i>
                     <input type="text" id="modal-search" oninput="renderModalTable()" placeholder="Buscar por número..." class="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-md text-sm outline-none focus:ring-1 focus:ring-blue-500 shadow-sm">
@@ -335,7 +464,8 @@
                     <span class="text-sm font-bold text-slate-600">Carregando cache...</span>
                 </div>
                 
-                <table class="w-full text-left text-sm text-slate-600">
+                <div class="table-scroll overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-600 min-w-[760px]">
                     <thead class="bg-white text-[11px] uppercase font-bold text-slate-400 sticky top-0 border-b border-slate-200 z-10 shadow-sm">
                         <tr>
                             <th class="px-5 py-3 w-[20%]">Número do Processo</th>
@@ -350,6 +480,7 @@
                         <!-- Renderizado via JS -->
                     </tbody>
                 </table>
+                </div>
             </div>
             
             <!-- Modal Footer -->
@@ -531,12 +662,37 @@
             loadData();
             populateSelects();
             renderAll();
+            registerServiceWorker();
             
             // Listeners for Modal
             document.addEventListener('keydown', (e) => {
-                if(e.key === 'Escape') closeAssessorModal();
+                if(e.key === 'Escape') {
+                    closeAssessorModal();
+                    closeSidebar();
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) closeSidebar();
             });
         };
+
+        function registerServiceWorker() {
+            if (!('serviceWorker' in navigator)) return;
+            navigator.serviceWorker.register('./sw.js').catch((err) => console.error(err));
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('app-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const open = !sidebar.classList.contains('is-open');
+            sidebar.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+        }
+
+        function closeSidebar() {
+            document.getElementById('app-sidebar').classList.remove('is-open');
+            document.getElementById('sidebar-backdrop').classList.remove('is-open');
+        }
 
         function showToast(msg, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -604,27 +760,61 @@
             document.getElementById('tab-batch').className = mode === 'batch' ? "px-6 py-3.5 text-sm tab-active flex items-center gap-2 transition-colors" : "px-6 py-3.5 text-sm tab-inactive flex items-center gap-2 transition-colors";
         }
 
-        async function exportBackup() {
+        function buildBackupPayload() {
             const baseDate = document.getElementById('base-date').value || new Date().toISOString().split('T')[0];
             const filteredHistory = distHistory.filter(h => h.date.startsWith(baseDate));
-            
-            const dataToExport = {
-                version: "4.0",
-                exportDate: new Date().toISOString(),
-                baseDate: baseDate,
-                assessors,
-                queues,
-                history: filteredHistory 
+            return {
+                baseDate,
+                filename: `Backup_Gab24_${baseDate}.gab24`,
+                dataToExport: {
+                    version: "4.0",
+                    exportDate: new Date().toISOString(),
+                    baseDate: baseDate,
+                    assessors,
+                    queues,
+                    history: filteredHistory
+                }
             };
-            const jsonStr = JSON.stringify(dataToExport, null, 2);
+        }
+
+        function downloadBackupFile(filename, jsonStr) {
             const blob = new Blob([jsonStr], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Backup_Gab24_${baseDate}.gab24`;
+            a.download = filename;
             a.click();
             URL.revokeObjectURL(url);
+        }
+
+        async function exportBackup() {
+            const { baseDate, filename, dataToExport } = buildBackupPayload();
+            downloadBackupFile(filename, JSON.stringify(dataToExport, null, 2));
             showToast(`Backup do dia ${baseDate.split('-').reverse().join('/')} gerado!`, 'success');
+        }
+
+        async function shareBackup() {
+            const { baseDate, filename, dataToExport } = buildBackupPayload();
+            const jsonStr = JSON.stringify(dataToExport, null, 2);
+            const blob = new Blob([jsonStr], { type: "application/json" });
+            const file = new File([blob], filename, { type: "application/json" });
+            const shareText = `Backup da distribuição do Gabinete 24 referente a ${baseDate.split('-').reverse().join('/')}.`;
+
+            try {
+                if (navigator.share) {
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({ title: 'Backup Dist. Gab 24', text: shareText, files: [file] });
+                        showToast('Backup compartilhado!', 'success');
+                        return;
+                    }
+                    await navigator.share({ title: 'Backup Dist. Gab 24', text: shareText });
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+
+            downloadBackupFile(filename, jsonStr);
+            showToast('Compartilhamento indisponível. O backup foi baixado neste aparelho.', 'info');
         }
 
         function importBackup(event) {
@@ -902,6 +1092,15 @@
             }
         }
 
+        function flashQueueCard(queueId) {
+            const cards = document.querySelectorAll('#forecast-cards > div');
+            const index = queues.findIndex(q => q.id === queueId);
+            const card = cards[index];
+            if (!card) return;
+            card.classList.add('ring-2', 'ring-blue-500');
+            setTimeout(() => card.classList.remove('ring-2', 'ring-blue-500'), 1200);
+        }
+
         function toggleAssessor(id) {
             if(currentUserLevel !== 'admin') return showToast('Apenas administradores.', 'warning');
             assessors = assessors.map(a => a.id === id ? { ...a, active: !a.active } : a);
@@ -1044,8 +1243,8 @@
                     <td class="px-5 py-4">
                         <div class="font-mono font-bold text-slate-900 flex items-center gap-2">
                             ${item.processNumber}
-                            <button onclick="copyToClipboard('${item.processNumber}')" class="text-slate-400 hover:text-blue-500" title="Copiar"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
-                            <a href="https://pjesg.tjpb.jus.br/pje2g/ng2/dev.seam#/painel-usuario-interno" target="_blank" class="text-slate-400 hover:text-blue-500" title="PJe"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+                            <button onclick="copyToClipboard('${item.processNumber}')" class="touch-target inline-flex items-center justify-center text-slate-400 hover:text-blue-500" title="Copiar"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+                            <a href="https://pjesg.tjpb.jus.br/pje2g/ng2/dev.seam#/painel-usuario-interno" target="_blank" class="pje-link touch-target inline-flex items-center justify-center text-slate-400 hover:text-blue-500" title="PJe"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
                         </div>
                         <span class="text-[10px] text-amber-600 font-bold mt-1 flex items-center gap-1"><i data-lucide="timer" class="w-3 h-3"></i> ${timeAgo(item.date)}</span>
                     </td>
@@ -1053,8 +1252,8 @@
                     <td class="px-5 py-4 text-center">
                         <div class="flex items-center justify-center gap-2">
                             <span class="font-black text-blue-700 mr-2 cursor-pointer hover:underline" onclick="openAssessorModal('${item.assessorId}')" title="Ver processos de ${item.assessorName}">${item.assessorName}</span>
-                            <button onclick="openRectifyModal('${item.id}')" class="p-1.5 text-slate-400 hover:text-blue-500 hover:bg-blue-50 rounded" title="Retificar Distribuição"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></button>
-                            <button onclick="promptDelete('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            <button onclick="openRectifyModal('${item.id}')" class="touch-target p-1.5 text-slate-400 hover:text-blue-500 hover:bg-blue-50 rounded inline-flex items-center justify-center" title="Retificar Distribuição"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></button>
+                            <button onclick="promptDelete('${item.id}')" class="touch-target p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded inline-flex items-center justify-center" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </div>
                     </td>
                 </tr>`;
@@ -1197,6 +1396,7 @@
             currentModalState = { type: 'assessor', id: assessorId };
             const assessor = assessors.find(a => a.id === assessorId);
             if (!assessor) return;
+            closeSidebar();
             openGenericModal(`<i data-lucide="folder-open" class="text-blue-600"></i> Processos de ${assessor.name}`);
         }
 
